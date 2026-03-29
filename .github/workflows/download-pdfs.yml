@@ -138,7 +138,7 @@ jobs:
         id: check_changes
         run: |
           # Check if there are any new or modified files (links + PDFs + index)
-          git add doha_full_scrape/ doha_parsed_cases/hearing_pdfs/ doha_parsed_cases/appeal_pdfs/ doha_parsed_cases/all_cases.json doha_parsed_cases/all_cases.parquet doha_index/ || true
+          git add -f doha_full_scrape/ doha_parsed_cases/hearing_pdfs/ doha_parsed_cases/appeal_pdfs/ doha_parsed_cases/all_cases.json doha_parsed_cases/all_cases.parquet doha_index/ || true
 
           if git diff --staged --quiet; then
             echo "has_changes=false" >> $GITHUB_OUTPUT
@@ -147,19 +147,19 @@ jobs:
             echo "has_changes=true" >> $GITHUB_OUTPUT
 
             # Count new PDFs
-            NEW_FILES=$(git diff --staged --name-only | grep -c "\.pdf$" || echo "0")
+            NEW_FILES=$(git diff --staged --name-only | grep -c "\.pdf$" || true)
             echo "new_pdfs=$NEW_FILES" >> $GITHUB_OUTPUT
 
             # Count new/modified link files
-            NEW_LINKS=$(git diff --staged --name-only | grep -c "doha_full_scrape/.*\.json$" || echo "0")
+            NEW_LINKS=$(git diff --staged --name-only | grep -c "doha_full_scrape/.*\.json$" || true)
             echo "new_links=$NEW_LINKS" >> $GITHUB_OUTPUT
 
             # Check if index was updated
-            INDEX_UPDATED=$(git diff --staged --name-only | grep -c "doha_index/" || echo "0")
+            INDEX_UPDATED=$(git diff --staged --name-only | grep -c "doha_index/" || true)
             echo "index_updated=$INDEX_UPDATED" >> $GITHUB_OUTPUT
 
             # Check if parquet was updated
-            PARQUET_UPDATED=$(git diff --staged --name-only | grep -c "all_cases\.parquet" || echo "0")
+            PARQUET_UPDATED=$(git diff --staged --name-only | grep -c "all_cases\.parquet" || true)
             echo "parquet_updated=$PARQUET_UPDATED" >> $GITHUB_OUTPUT
 
             echo "Found $NEW_FILES new PDF(s), $NEW_LINKS updated link file(s), index updated: $INDEX_UPDATED, parquet updated: $PARQUET_UPDATED"
