@@ -1,9 +1,6 @@
 name: Download DOHA Case PDFs
 
 on:
-  schedule:
-    # Run daily at 2 AM UTC (9 PM EST / 6 PM PST)
-    - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
       max_cases:
@@ -13,6 +10,7 @@ on:
 
 jobs:
   download-pdfs:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 200  # 3.3 hour timeout for link scraping + PDF downloads + index updates
 

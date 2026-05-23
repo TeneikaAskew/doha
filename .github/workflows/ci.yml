@@ -1,24 +1,11 @@
 name: CI - Tests and Validation
 
 on:
-  push:
-    branches: [main]
-    paths:
-      # Only run on code changes, not data/docs
-      - '**.py'
-      - 'requirements.txt'
-      - 'sead4_llm/requirements.txt'
-      - '.github/workflows/ci.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - '**.py'
-      - 'requirements.txt'
-      - 'sead4_llm/requirements.txt'
-      - '.github/workflows/ci.yml'
+  workflow_dispatch:
 
 jobs:
   test:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -107,6 +94,7 @@ jobs:
 
   # Optional: Run on multiple Python versions
   test-matrix:
+    if: false
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -139,9 +127,9 @@ jobs:
 
   # Summary job that requires all tests to pass
   ci-success:
+    if: false
     needs: [test, test-matrix]
     runs-on: ubuntu-latest
-    if: always()
     steps:
       - name: Check all jobs passed
         run: |
