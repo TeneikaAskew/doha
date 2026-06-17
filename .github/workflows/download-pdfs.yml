@@ -146,20 +146,20 @@ jobs:
           else
             echo "has_changes=true" >> $GITHUB_OUTPUT
 
-            # Count new PDFs
-            NEW_FILES=$(git diff --staged --name-only | grep -c "\.pdf$" || echo "0")
+            # Count new PDFs (grep -c prints 0 and exits 1 on no match; || true swallows the exit code)
+            NEW_FILES=$(git diff --staged --name-only | grep -c "\.pdf$" || true)
             echo "new_pdfs=$NEW_FILES" >> $GITHUB_OUTPUT
 
             # Count new/modified link files
-            NEW_LINKS=$(git diff --staged --name-only | grep -c "doha_full_scrape/.*\.json$" || echo "0")
+            NEW_LINKS=$(git diff --staged --name-only | grep -c "doha_full_scrape/.*\.json$" || true)
             echo "new_links=$NEW_LINKS" >> $GITHUB_OUTPUT
 
             # Check if index was updated
-            INDEX_UPDATED=$(git diff --staged --name-only | grep -c "doha_index/" || echo "0")
+            INDEX_UPDATED=$(git diff --staged --name-only | grep -c "doha_index/" || true)
             echo "index_updated=$INDEX_UPDATED" >> $GITHUB_OUTPUT
 
             # Check if parquet was updated
-            PARQUET_UPDATED=$(git diff --staged --name-only | grep -c "all_cases\.parquet" || echo "0")
+            PARQUET_UPDATED=$(git diff --staged --name-only | grep -c "all_cases\.parquet" || true)
             echo "parquet_updated=$PARQUET_UPDATED" >> $GITHUB_OUTPUT
 
             echo "Found $NEW_FILES new PDF(s), $NEW_LINKS updated link file(s), index updated: $INDEX_UPDATED, parquet updated: $PARQUET_UPDATED"
